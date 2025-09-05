@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.joelapps.microservices.customer_microservice.dto.CustomerRequest;
 import com.joelapps.microservices.customer_microservice.dto.CustomerResponse;
+import com.joelapps.microservices.customer_microservice.exceptions.CustomerNotFoundException;
 import com.joelapps.microservices.customer_microservice.mapper.CustomerMapper;
 import com.joelapps.microservices.customer_microservice.repository.CustomerRepository;
 
@@ -26,7 +27,8 @@ public class CustomerService {
     public CustomerResponse getCustomerById(String customerId) {
         return customerRepository.findById(customerId)
                 .map(customerMapper::toCustomerResponse)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+                .orElseThrow(() -> new CustomerNotFoundException(
+                    String.format("Customer with id %s not found", customerId   )));
     }
 
     public List<CustomerResponse> getCustomers() {
@@ -37,7 +39,9 @@ public class CustomerService {
     }
 
     public void deleteCustomerById(String customerId) {
-        customerRepository.findById(customerId).orElseThrow();
+        customerRepository.findById(customerId).orElseThrow(() -> new CustomerNotFoundException(
+            String.format("Customer with id %s not found", customerId)));
         customerRepository.deleteById(customerId);
+
     }
 }

@@ -29,7 +29,7 @@ public class CustomerController {
     private final CustomerService customerService;
 
     @PostMapping
-    public ResponseEntity<String> saveCustomer(@RequestBody @Valid CustomerRequest request) {
+    public ResponseEntity<String> saveCustomer(@Valid @RequestBody CustomerRequest request) {
         return ResponseEntity.ok(customerService.saveCustomer(request));
     }
 
@@ -44,7 +44,7 @@ public class CustomerController {
     }
 
     @PutMapping
-    public ResponseEntity<Void> updateCustomer(@RequestBody @Valid CustomerRequest request) {
+    public ResponseEntity<Void> updateCustomer(@Valid @RequestBody CustomerRequest request) {
         customerService.saveCustomer(request);
         return ResponseEntity.accepted().build();
     }

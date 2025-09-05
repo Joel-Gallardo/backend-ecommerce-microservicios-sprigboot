@@ -19,6 +19,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>customer-microservice</module>
+        <module>common-exceptions</module>
     </modules>
 
     <properties>
